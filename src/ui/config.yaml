@@ -1,0 +1,14 @@
+
+pre_sequence: pre_sequence.yaml
+
+finalization_file: finalize_seq.yaml
+
+
+#product_code + station
+sequence_map:
+  rd_MT0_000a: seq_000a.yaml
+
+auto_restart: 1
+
+# 可选并发限制
+max_concurrent: 2

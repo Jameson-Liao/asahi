@@ -1,0 +1,200 @@
+Rd_MT0:
+  pre_sequence: rd_pre_sequence.yaml
+  finalize_sequence: rd_finialize.yaml
+  test_steps: "src.steps.rd_debug_steps"
+  layout: [3, 2]
+  station: "rd_MT0"
+  allow_host: ["DMNM10278", "DMNM50909"]
+  golden_sn_path: "C:\\temp\\golden_sn.csv"
+  cells:
+    - dusn1: ""
+      pid: "0x007b"
+      connection:
+#        uart:
+#          type: "uart"
+#          port: 'COM14'
+        hid:
+          type: "usb"
+#          path: "8&30c89a11&0&0000"
+          pid: "0x0003"
+          vid: "0x2759"
+          idle_time: 0.1
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "hid"
+    - dusn2: ""
+      pid: "0x007b"
+      connection:
+        hid:
+          type: "usb"
+          path: "7&2082685&"
+          pid: "0x0003"
+          vid: "0x2759"
+          idle_time: 0.1
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn3: ""
+      pid: "0x007b"
+      connection:
+        hid:
+          type: "usb"
+          path: "8&1ce02b36&"
+          pid: "0x0003"
+          vid: "0x2759"
+          idle_time: 0.1
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn4: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM4'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn5: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM5'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn6: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM6'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn7: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM7'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn8: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM8'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn9: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM9'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn10: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM10'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn11: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM11'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+    - dusn12: ""
+      pid: "0x007b"
+      connection:
+        uart:
+          type: "uart"
+          port: 'COM12'
+      user_config:
+        operator: ""
+      customer_config:
+        connection_type: "uart"
+BRINGUP_MT0:
+  pre_sequence: bringup_pre_sequence.yaml
+  finalize_sequence: bringup_finalize_seq.yaml
+  test_steps: "src.steps.stimulus_steps"
+  station: "BRINGUP_MT0"
+  allow_host: ["DMNM10278"]
+  layout: [1, 1]
+  cells:
+    - dusn: ""
+      pid: ""
+      connection:
+        usb:
+          type: "usb"
+          path: ""
+          pid: "0x0003"
+          vid: "0x2759"
+          idle_time: 0.1
+        dut_lin:
+          interface: LIN1
+          bitrate: 19200
+          termination: false
+          timeout: 1.0
+          precomm_delay: 0.05
+          max_retries: 5
+          require_bus_power: true
+          protocol:
+            nad: 0x01
+            padding: 0xFF
+        lin_dut2:
+          type: lin
+          driver: python_can
+          # 必须以实际 adapter/backend 支持的参数为准。
+          interface: lin
+          channel: COM5
+          bitrate: 19200
+          timeout: 1.0
+          tx_id: 0x12
+          rx_id: 0x13
+          receive_own_messages: false
+
+          # 仅透传给具体 python-can backend。
+          backend_options: { }
+#        scanner:
+#          type: "uart"
+#          port: "COM15"
+#          baudrate: 115200
+#          parity: "E"
+      user_config:
+        operator: ""
+        product_line: "X"
+        special_mode: true
+
+#  groups:
+#    groupA: [0, 1, 2, 3]
+#    groupB: [4, 5, 6, 7]
+
+
+# 可选并发限制
+max_concurrent: 2
